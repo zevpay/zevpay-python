@@ -27,7 +27,7 @@ class StaticPayId:
 
     def deactivate(self, id: str) -> Dict[str, Any]:
         """Deactivate a static PayID."""
-        return self._client.request("POST", f"/v1/checkout/static-payid/{id}/deactivate")
+        return self._client.request("DELETE", f"/v1/checkout/static-payid/{id}")
 
     def reactivate(self, id: str) -> Dict[str, Any]:
         """Reactivate a static PayID."""

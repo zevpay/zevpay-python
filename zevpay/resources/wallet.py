@@ -15,7 +15,7 @@ class Wallet:
 
     def update(self, **params: Any) -> Dict[str, Any]:
         """Update wallet settings."""
-        return self._client.request("PUT", "/v1/checkout/wallet", json=params)
+        return self._client.request("PATCH", "/v1/checkout/wallet", json=params)
 
     def list_members(self, **params: Any) -> Dict[str, Any]:
         """List wallet members."""
@@ -31,4 +31,4 @@ class Wallet:
 
     def update_member(self, pay_id: str, **params: Any) -> Dict[str, Any]:
         """Update a wallet member."""
-        return self._client.request("PUT", f"/v1/checkout/wallet/members/{pay_id}", json=params)
+        return self._client.request("PATCH", f"/v1/checkout/wallet/members/{pay_id}", json=params)

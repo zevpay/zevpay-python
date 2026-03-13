@@ -23,4 +23,4 @@ class DynamicPayId:
 
     def deactivate(self, id: str) -> Dict[str, Any]:
         """Deactivate a dynamic PayID."""
-        return self._client.request("POST", f"/v1/checkout/dynamic-payid/{id}/deactivate")
+        return self._client.request("DELETE", f"/v1/checkout/dynamic-payid/{id}")

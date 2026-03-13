@@ -31,11 +31,11 @@ class Transfers:
 
     def resolve_account(self, **params: Any) -> Dict[str, Any]:
         """Resolve a bank account."""
-        return self._client.request("POST", "/v1/checkout/transfer/resolve-account", json=params)
+        return self._client.request("POST", "/v1/checkout/transfer/banks/resolve", json=params)
 
     def calculate_charges(self, **params: Any) -> Dict[str, Any]:
         """Calculate transfer charges."""
-        return self._client.request("POST", "/v1/checkout/transfer/calculate-charges", json=params)
+        return self._client.request("POST", "/v1/checkout/transfer/charges", json=params)
 
     def get_balance(self) -> Dict[str, Any]:
         """Get wallet balance."""

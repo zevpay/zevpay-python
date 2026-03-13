@@ -125,7 +125,7 @@ class TestStaticPayId:
         mock_client.request.return_value = {"status": "inactive"}
         spid = StaticPayId(mock_client)
         result = spid.deactivate("spid_abc")
-        mock_client.request.assert_called_once_with("POST", "/v1/checkout/static-payid/spid_abc/deactivate")
+        mock_client.request.assert_called_once_with("DELETE", "/v1/checkout/static-payid/spid_abc")
 
 
 class TestDynamicPayId:
@@ -139,7 +139,7 @@ class TestDynamicPayId:
         mock_client.request.return_value = {"status": "inactive"}
         dpid = DynamicPayId(mock_client)
         dpid.deactivate("dpid_abc")
-        mock_client.request.assert_called_once_with("POST", "/v1/checkout/dynamic-payid/dpid_abc/deactivate")
+        mock_client.request.assert_called_once_with("DELETE", "/v1/checkout/dynamic-payid/dpid_abc")
 
 
 class TestVirtualAccounts:

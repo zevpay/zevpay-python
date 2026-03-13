@@ -23,7 +23,7 @@ class Invoices:
 
     def update(self, public_id: str, **params: Any) -> Dict[str, Any]:
         """Update an invoice."""
-        return self._client.request("PUT", f"/v1/checkout/invoice/{public_id}", json=params)
+        return self._client.request("PATCH", f"/v1/checkout/invoice/{public_id}", json=params)
 
     def send(self, public_id: str) -> Dict[str, Any]:
         """Send an invoice (draft → sent)."""
