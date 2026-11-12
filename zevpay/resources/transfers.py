@@ -1,6 +1,7 @@
 """Transfers resource."""
 
 from typing import Any, Dict, List, Optional
+from urllib.parse import quote
 
 from .._client import HttpClient
 
@@ -23,7 +24,7 @@ class Transfers:
 
     def verify(self, reference: str) -> Dict[str, Any]:
         """Verify a transfer by reference."""
-        return self._client.request("GET", f"/v1/checkout/transfer/{reference}/verify")
+        return self._client.request("GET", f"/v1/checkout/transfer/{quote(reference, safe='')}/verify")
 
     def list_banks(self) -> List[Dict[str, Any]]:
         """List available banks."""
